@@ -1,0 +1,90 @@
+def visualizar_arvore(raiz, salvar_em=None):
+"""
+Visualiza graficamente uma árvore de jogo formada por objetos NoJogo.
+
+MAX: azul
+MIN: laranja
+TERMINAL: cinza
+
+Parâmetros:
+raiz: nó raiz da árvore.
+salvar_em: caminho opcional para salvar a figura (PNG, PDF etc.).
+"""
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(12, 5))
+
+cores = {
+"MAX": "#4169E1",
+"MIN": "#F16541",
+"TERMINAL": "#E8EDF7"
+}
+
+def desenhar(no, x, y, largura):
+# Define o texto exibido dentro do nó.
+if no.tipo == "TERMINAL":
+texto = str(no.valor)
+else:
+texto = f"{no.rotulo}\n{no.tipo}"
+
+# Desenha o nó.
+ax.text(
+x, y, texto,
+ha="center",
+va="center",
+fontsize=11,
+fontweight="bold",
+color="black" if no.tipo == "TERMINAL" else "white",
+bbox=dict(
+boxstyle="round,pad=0.6",
+facecolor=cores[no.tipo],
+edgecolor="#64748B"
+),
+zorder=3
+)
+
+# Percorre recursivamente os filhos.
+n = len(no.filhos)
+
+for i, filho in enumerate(no.filhos):
+x_filho = x + (i - (n - 1) / 2) * largura
+y_filho = y - 1.5
+
+# Desenha a aresta entre pai e filho.
+ax.plot(
+[x, x_filho],
+[y, y_filho],
+color="#94A3B8",
+zorder=1
+)
+
+# Mostra o nome da ação, quando existir.
+acao = getattr(filho, "rotulo_aresta", None)
+
+if acao:
+ax.text(
+(x + x_filho) / 2,
+(y + y_filho) / 2 + 0.12,
+acao,
+ha="center",
+fontsize=10
+)
+
+# Chamada recursiva para desenhar o filho.
+desenhar(filho, x_filho, y_filho, largura / 3)
+
+# Inicia o desenho pela raiz.
+desenhar(raiz, x=0, y=0, largura=6)
+
+ax.axis("off")
+ax.set_xlim(-10, 10)
+ax.set_ylim(-3.6, 0.8)
+
+plt.tight_layout()
+
+# Salva a figura, se solicitado.
+if salvar_em is not None:
+plt.savefig(salvar_em, dpi=300, bbox_inches="tight")
+
+plt.show()
+plt.close(fig)

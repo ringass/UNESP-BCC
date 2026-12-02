@@ -1,0 +1,31 @@
+{
+  "roteiro": [
+    {"id":"b1","titulo":"Bloco 1 · Agentes inteligentes","desc":"PEAS, classificar ambiente, tipos de agente, simular o aspirador.","min":50,"tema":"agentes"},
+    {"id":"p1","titulo":"Pausa","desc":"Água, levanta, 10 minutos.","min":10},
+    {"id":"b2","titulo":"Bloco 2 · Busca cega","desc":"Largura, profundidade e custo uniforme à mão numa árvore.","min":60,"tema":"cega"},
+    {"id":"b3","titulo":"Bloco 3 · A* e heurísticas","desc":"h1, h2 no 8-peças, gerar filhos, f = g + h, admissível e dominância.","min":70,"tema":"astar"},
+    {"id":"p2","titulo":"Pausa maior","desc":"Come alguma coisa.","min":15},
+    {"id":"b4","titulo":"Bloco 4 · Minimax e alfa-beta","desc":"Subir valores, escolher a jogada, podar e justificar.","min":50,"tema":"adv"},
+    {"id":"b5","titulo":"Bloco 5 · Algoritmos genéticos","desc":"Decodificar, aptidão, roleta, cruzamento, mutação.","min":60,"tema":"ag"},
+    {"id":"p3","titulo":"Pausa","desc":"10 minutos.","min":10},
+    {"id":"sim","titulo":"Simulado (aba Simulado)","desc":"Faça no papel sem olhar; o que errar, volte ao bloco.","min":30},
+    {"id":"vesp","titulo":"Amanhã antes da prova","desc":"Só o checklist abaixo, as 6 linhas e as pegadinhas das fichas rápidas. Nada de matéria nova. E durma!","min":20}
+  ],
+  "como": "Para cada bloco: leia a ficha rápida e a receita, acompanhe um exemplo resolvido com lápis e só então faça as questões no papel antes de abrir a resposta. A prova é de fazer conta à mão, então treinar à mão é o que mais rende.",
+  "checklist": [
+    "Ler a questão inteira, principalmente as convenções: ordem dos filhos, quando testa o objetivo, desempate, objetivo do 8-peças, ordem dos movimentos da vazia, quem é MAX.",
+    "Mostrar as contas. A correção considera o caminho, e um erro no começo não é descontado de novo nos itens seguintes.",
+    "Busca: tabela retirado | fronteira. A*: sempre g + h = f. Minimax: escrever α e β em cada nó.",
+    "Agentes: cada propriedade com uma linha de justificativa. PEAS com critérios verificáveis.",
+    "AG: escrever os pesos dos bits embaixo do cromossomo; faixas da roleta antes dos sorteios.",
+    "Travou? Pula e volta. 2 horas sobram para 5 questões curtas."
+  ],
+  "seis_linhas": [
+    "Agente = sensores → programa → atuadores. Racional = melhor desempenho esperado (não onisciente).",
+    "Busca = retira, testa, expande, insere. Fila (largura), pilha (profundidade), menor g (custo uniforme).",
+    "A* = menor g + h. h admissível (≤ real) → ótimo. h2 (Manhattan) domina h1 (fora do lugar).",
+    "Minimax: MAX pega o maior, MIN pega o menor, valores sobem. Poda quando α ≥ β.",
+    "AG: decodifica → aptidão → roleta (faixas acumuladas) → corta e troca → inverte bit.",
+    "Leia as convenções. Mostre as contas. Durma."
+  ]
+}

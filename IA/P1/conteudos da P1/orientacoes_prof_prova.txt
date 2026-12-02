@@ -1,0 +1,50 @@
+Olá, pessoal!
+Sei que muitos estão apreensivos com a P1, então reuni aqui tudo o que vocês precisam saber para estudar com tranquilidade. A ideia da prova não é pegar ninguém de surpresa: ela cobra o que trabalhamos em sala, com problemas curtos que se resolvem com raciocínio, não com decoreba rss.
+Como será a prova:
+
+    Quando: quarta-feira, 02/12, no horário da aula. Duração: 2 horas.
+    Formato: individual e sem consulta, respondida na própria folha da prova, a caneta.
+    Respostas curtas: um número, uma tabela preenchida, uma marcação ou uma justificativa de uma linha.
+    Não há código para escrever nem para ler. As contas são simples e foram pensadas para serem feitas à mão.
+    Mostrem as contas. Um deslize no final não apaga o raciocínio certo: a correção considera o caminho, e um erro no começo não é descontado de novo nos itens seguintes que dependem dele.
+    As convenções de cada simulação (ordem em que os filhos são examinados, quando se testa o objetivo, como desempatar) estarão escritas no enunciado. Leiam com atenção antes de começar.
+
+O que cai e quanto vale:
+Tema, O que vocês precisam saber fazer e Valor:
+
+Agentes inteligentes
+Descrever um agente pelo PEAS; classificar o ambiente (observável, determinístico ou estratégico, episódico, estático, discreto, número de agentes) e justificar; simular um agente reativo passo a passo e calcular uma medida de desempenho; reconhecer os tipos de agente; entender por que racionalidade não é onisciência.
+2,0
+
+Busca cega
+Simular à mão largura, profundidade e custo uniforme numa árvore: em que ordem os nós saem da fronteira, qual objetivo é encontrado e com que custo.
+2,0
+
+A* e heurísticas
+Calcular heurísticas no quebra-cabeça de 8 peças (peças fora do lugar e distância de Manhattan), gerar estados, usar f = g + h, comparar A* com a busca gulosa; entender admissibilidade e dominância.
+2,0
+
+Busca adversarial
+Calcular os valores Minimax numa árvore de jogo, escolher a jogada e aplicar a poda alfa-beta, explicando por que um ramo pode ser cortado.
+2,0
+
+Algoritmos genéticos
+Executar uma geração à mão: decodificar o cromossomo binário, calcular a aptidão, montar a roleta e sortear, fazer cruzamento e mutação.
+2,0
+
+
+Os três primeiros temas são o conteúdo apresentado pelo Prof. André, cobrado com as mesmas convenções que ele usou nos slides e na lista de exercícios.
+O que estudar:
+
+    Artigos da disciplina (no Classroom): Agentes Inteligentes, Buscas, Minimax e Computação Evolutiva. Eles trazem exemplos resolvidos passo a passo, muito próximos do tipo de raciocínio da prova. O artigo de Agentes foi reanexado, e o de Computação Evolutiva está na versão revisada; se baixaram antes, baixem de novo.
+    Material do Prof. André: slides de Agentes, Busca e A*, a lista de exercícios de busca em árvores e a atividade do quebra-cabeça de 8 peças.
+    Livro: Russell e Norvig, Inteligência Artificial, capítulos 2 (agentes), 3 (busca) e 5 (jogos).
+
+Como estudar (o que mais ajuda):
+
+Para agentes, pratiquem com exemplos do dia a dia (um termostato, um GPS, um robô de limpeza): escrevam o PEAS e classifiquem o ambiente, sempre com uma justificativa curta.
+No dia, leiam cada questão até o fim antes de responder. Se travarem em alguma, sigam em frente e voltem depois: há tempo de sobra para revisar.
+
+Bons estudos! Abraços.
+
+Prof. Clayton

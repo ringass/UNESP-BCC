@@ -1,0 +1,197 @@
+[
+  {
+    "id": "bc-01",
+    "tema": "Busca cega",
+    "tipo": "multipla",
+    "dificuldade": "facil",
+    "enunciado": "Qual estrutura de dados organiza a fronteira em cada busca cega, segundo os slides do Prof. André?\n(busca em largura / busca em profundidade / busca de custo uniforme)",
+    "figura": "",
+    "opcoes": [
+      "Fila (FIFO) / pilha (LIFO) / fila de prioridade ordenada por g(n)",
+      "Pilha (LIFO) / fila (FIFO) / fila de prioridade ordenada por h(n)",
+      "Fila (FIFO) / pilha (LIFO) / fila comum, pois todas as ações têm o mesmo custo",
+      "Fila de prioridade por profundidade / pilha (LIFO) / fila de prioridade por g(n) + h(n)"
+    ],
+    "correta": 0,
+    "resposta": "Largura: fila FIFO; profundidade: pilha LIFO; custo uniforme: fila de prioridade por g(n).",
+    "resolucao": "Largura: 'nós expandidos na ordem em que foram criados' -> fila (o primeiro a entrar é o primeiro a sair).\nProfundidade: 'último nó criado é o primeiro a ser expandido (pilha em vez de fila)'.\nCusto uniforme: 'fila de prioridade ordenada por g(n)', o custo acumulado desde a raiz.\n(b) troca fila e pilha e usa h (isso é a gulosa). (c) é o erro do nome: 'custo uniforme' NÃO significa custos iguais. (d) g + h é o A*."
+  },
+  {
+    "id": "bc-02",
+    "tema": "Busca cega",
+    "tipo": "multipla",
+    "dificuldade": "media",
+    "enunciado": "Sobre as propriedades das buscas cegas (b = fator de ramificação, d = profundidade da solução mais rasa, m = profundidade máxima, C* = custo da solução ótima, ε = menor custo de ação), assinale a alternativa CORRETA.",
+    "figura": "",
+    "opcoes": [
+      "A busca em largura é sempre ótima, pois encontra a solução com menos ações.",
+      "A busca de custo uniforme é completa se os custos forem ≥ ε > 0 e é ótima; tempo e espaço O(b^(1+⌊C*/ε⌋)).",
+      "A busca em profundidade é completa em qualquer árvore finita ou infinita e usa espaço O(b^d).",
+      "A profundidade iterativa é ótima mesmo com custos diferentes, pois testa todos os limites l."
+    ],
+    "correta": 1,
+    "resposta": "(b): UCS completa com custos ≥ ε > 0, ótima, O(b^(1+⌊C*/ε⌋)).",
+    "resolucao": "(a) Falsa: a largura acha a solução mais RASA; só é ótima se todas as ações têm o mesmo custo positivo.\n(b) Correta: quadro comparativo do artigo.\n(c) Falsa: a profundidade NÃO é completa (ramo pode ser infinito) e o espaço é O(b·m) (só o caminho atual + irmãos pendentes); tempo O(b^m).\n(d) Falsa: a iterativa acha a solução mais rasa; é ótima só se as ações têm custo 1 (igual)."
+  },
+  {
+    "id": "bc-03",
+    "tema": "Busca cega",
+    "tipo": "multipla",
+    "dificuldade": "media",
+    "enunciado": "Numa busca de custo uniforme, a fronteira contém, nesta ordem de inserção: P (g = 5), Q (g = 3), R (g = 7, R é objetivo) e T (g = 3).\nConvenções: fronteira é uma fila de prioridade por g(n) (custo acumulado desde a raiz); teste de objetivo quando o nó é RETIRADO (não quando é gerado); em caso de empate em g, sai primeiro quem entrou na fronteira há mais tempo; filhos gerados da esquerda para a direita.\nQual nó é retirado a seguir e o que acontece com R?",
+    "figura": "",
+    "opcoes": [
+      "R, pois é objetivo e já está na fronteira: a busca para com custo 7.",
+      "T, pois foi inserido por último (empate com Q).",
+      "Q, pois tem o menor g e entrou antes de T; R só será testado quando for retirado.",
+      "P, pois foi o primeiro a entrar na fronteira."
+    ],
+    "correta": 2,
+    "resposta": "Q (g = 3; empata com T, mas entrou antes). R continua esperando; só é testado ao ser retirado.",
+    "resolucao": "Ordena-se por g: Q(3), T(3), P(5), R(7). Empate Q x T: sai quem entrou há mais tempo -> Q.\n(a) é o erro de testar na GERAÇÃO: R(7) pode não ser o mais barato; um caminho por Q ou T pode chegar a um objetivo com g < 7.\n(b) é desempate LIFO (contrário da convenção). (d) é a regra da largura (FIFO), não da UCS."
+  },
+  {
+    "id": "bc-04",
+    "tema": "Busca cega",
+    "tipo": "multipla",
+    "dificuldade": "media",
+    "enunciado": "Na árvore abaixo, G1, G2 e G3 são objetivos. Filhos examinados da esquerda para a direita; teste de objetivo na retirada; na UCS, empate em g sai quem entrou antes.\nQual objetivo é encontrado pela busca em largura, pela busca em profundidade e pela busca de custo uniforme, nessa ordem?",
+    "figura": "                    S\n           2/      6|       \\3\n           A        B        C\n         4/ \\1      |9       |2\n         D   E      G1*      F\n         |1  |2              |5\n        G3*  G2*             H\n(* = objetivo; números = custo da aresta)",
+    "opcoes": [
+      "G1 (custo 15), G3 (custo 7), G2 (custo 5)",
+      "G2 (custo 5), G2 (custo 5), G2 (custo 5)",
+      "G1 (custo 15), G2 (custo 5), G2 (custo 5)",
+      "G3 (custo 7), G3 (custo 7), G2 (custo 5)"
+    ],
+    "correta": 0,
+    "resposta": "Largura: G1 (15); profundidade: G3 (7); custo uniforme: G2 (5).",
+    "resolucao": "Largura (nível a nível): S, A, B, C, D, E, G1 -> G1 é o único objetivo no nível 2 e sai antes dos do nível 3; custo 6 + 9 = 15.\nProfundidade: S, A, D, G3 -> desce pelo ramo mais à esquerda; custo 2 + 4 + 1 = 7.\nCusto uniforme: S0, A2, C3, E3, F5, G2(5) -> custo 2 + 1 + 2 = 5 (a ótima). Note o empate F(5) x G2(5): F entrou antes, sai antes; G2 sai em seguida.\n(c) erra a profundidade: ela não 'escolhe' o mais barato, pega o primeiro do ramo esquerdo (G3)."
+  },
+  {
+    "id": "bc-05",
+    "tema": "Busca cega",
+    "tipo": "multipla",
+    "dificuldade": "dificil",
+    "enunciado": "Numa árvore ternária completa (b = 3), o único objetivo é o ÚLTIMO nó (o mais à direita) do nível d = 2. Contando cada vez que um nó é retirado/visitado, quantos nós a profundidade iterativa visita no total (somando l = 0, 1, 2) e quantos a busca em largura visita até retirar o objetivo?",
+    "figura": "",
+    "opcoes": [
+      "Iterativa 13; largura 13",
+      "Iterativa 18; largura 13",
+      "Iterativa 17; largura 12",
+      "Iterativa 26; largura 15"
+    ],
+    "correta": 1,
+    "resposta": "Iterativa: 1 + 4 + 13 = 18; largura: 1 + 3 + 9 = 13.",
+    "resolucao": "Cada iteração l visita a árvore inteira até o nível l (o objetivo só aparece no fim da última):\nl = 0: 1; l = 1: 1 + 3 = 4; l = 2: 1 + 3 + 9 = 13 -> total 1 + 4 + 13 = 18.\nLargura: visita os 13 nós uma vez só (o objetivo é o último) -> 13.\n(d) é a conta do artigo para b = 2, d = 3 (26 e 15). A iterativa repete os níveis rasos, mas guarda só o caminho atual na memória."
+  },
+  {
+    "id": "bc-06",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "facil",
+    "enunciado": "(Lista, Ex. 1) Percorra TODA a árvore com busca em largura a partir de A (não há objetivo).\nConvenções: fronteira é uma FILA (FIFO); filhos inseridos da esquerda para a direita; teste de objetivo quando o nó é RETIRADO da fronteira.\nEscreva a fronteira com o próximo nó a sair à esquerda; na UCS, anote cada nó como X(g).\n(a) Preencha a tabela: iteração | nó retirado | fronteira após a expansão.\n(b) Dê a ordem de retirada.",
+    "figura": "          A\n        /   \\\n       B     C\n      / \\   / \\\n     D   E F   G",
+    "resposta": "Ordem: A, B, C, D, E, F, G.",
+    "resolucao": "it | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | A | [B, C]\n 2 | B | [C, D, E]\n 3 | C | [D, E, F, G]\n 4 | D | [E, F, G]\n 5 | E | [F, G]\n 6 | F | [G]\n 7 | G | []\nOrdem de retirada: A, B, C, D, E, F, G.\nFronteira vazia: percorreu a árvore toda (nenhum objetivo).\nNível 0, depois nível 1 (B, C), depois nível 2 (D, E, F, G). Folhas não geram filhos: a fronteira só encolhe."
+  },
+  {
+    "id": "bc-07",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "facil",
+    "enunciado": "(Lista, Ex. 2) Mesma árvore. Percorra toda a árvore em profundidade a partir de A.\nConvenções: fronteira é uma PILHA (LIFO); para examinar os filhos da esquerda para a direita, eles são empilhados da direita para a esquerda (o filho mais à esquerda fica no topo); teste de objetivo quando o nó é RETIRADO.\nEscreva a fronteira com o próximo nó a sair à esquerda; na UCS, anote cada nó como X(g). (topo da pilha à esquerda)\n(a) Qual a ordem de visita da DFS recursiva (visita o nó antes dos filhos, filhos da esquerda para a direita)?\n(b) Simule a versão iterativa com pilha, mostrando a pilha após cada expansão. Em que ordem os filhos devem ser empilhados?",
+    "figura": "          A\n        /   \\\n       B     C\n      / \\   / \\\n     D   E F   G",
+    "resposta": "(a) A, B, D, E, C, F, G. (b) Mesma ordem; empilha os filhos da DIREITA para a ESQUERDA (C antes de B), para que o da esquerda fique no topo.",
+    "resolucao": "(a) Recursiva: visita A; chama B -> visita B, chama D, depois E; volta e chama C -> F, G. Ordem: A, B, D, E, C, F, G.\n(b) Ao expandir A, empilha C e depois B (B fica no topo).\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | A | [B, C]\n 2 | B | [D, E, C]\n 3 | D | [E, C]\n 4 | E | [C]\n 5 | C | [F, G]\n 6 | F | [G]\n 7 | G | []\nOrdem de retirada: A, B, D, E, C, F, G.\nFronteira vazia: percorreu a árvore toda (nenhum objetivo).\nSe empilhasse na ordem natural (B, depois C), C ficaria no topo e a ordem seria A, C, G, F, B, E, D (direita para a esquerda)."
+  },
+  {
+    "id": "bc-08",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "(Lista, Ex. 3) Busca de custo uniforme de S até o objetivo H.\nConvenções: fronteira é uma fila de prioridade por g(n) (custo acumulado desde a raiz); teste de objetivo quando o nó é RETIRADO (não quando é gerado); em caso de empate em g, sai primeiro quem entrou na fronteira há mais tempo; filhos gerados da esquerda para a direita.\nEscreva a fronteira com o próximo nó a sair à esquerda; na UCS, anote cada nó como X(g).\n(a) Preencha a tabela: iteração | nó retirado (g) | fronteira após a expansão.\n(b) Caminho encontrado e custo total.",
+    "figura": "                 S\n          2/    1|    \\4\n          A      B      C\n        5/ \\2  2/ \\6     \\1\n        D   E  F   G      H*",
+    "resposta": "Ordem: S0, B1, A2, F3, C4, E4, H5. Caminho S -> C -> H, custo 5.",
+    "resolucao": "it | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | S(0) | [B(1), A(2), C(4)]\n 2 | B(1) | [A(2), F(3), C(4), G(7)]\n 3 | A(2) | [F(3), C(4), E(4), G(7), D(7)]\n 4 | F(3) | [C(4), E(4), G(7), D(7)]\n 5 | C(4) | [E(4), H(5), G(7), D(7)]\n 6 | E(4) | [H(5), G(7), D(7)]\n 7 | H(5) | objetivo retirado -> PARA\nOrdem de retirada: S, B, A, F, C, E, H.\nObjetivo encontrado: H; caminho S -> C -> H; custo 5.\nPonto de atenção: na it. 5, C(4) e E(4) empatam; C entrou antes (it. 1) e sai primeiro. H(5) é gerado na it. 5 mas só é testado na it. 7, quando é retirado. D(7) e G(7) nunca são expandidos."
+  },
+  {
+    "id": "bc-09",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Na árvore abaixo, H e K são objetivos (todas as ações custam 1).\n(a) Busca em largura. Convenções: fronteira é uma FILA (FIFO); filhos inseridos da esquerda para a direita; teste de objetivo quando o nó é RETIRADO da fronteira.\n(b) Busca em profundidade. Convenções: fronteira é uma PILHA (LIFO); para examinar os filhos da esquerda para a direita, eles são empilhados da direita para a esquerda (o filho mais à esquerda fica no topo); teste de objetivo quando o nó é RETIRADO.\nEscreva a fronteira com o próximo nó a sair à esquerda; na UCS, anote cada nó como X(g).\nPara cada busca: tabela com a fronteira após cada expansão, ordem de retirada, objetivo encontrado e custo.\n(c) Qual das duas soluções é ótima? Por quê?",
+    "figura": "            A\n         /  |  \\\n        B   C   D\n       / \\  |  / \\\n      E   F G H*  I\n     / \\    |\n    J   K*  L\n(* = objetivo)",
+    "resposta": "(a) Largura: A, B, C, D, E, F, G, H -> H, custo 2. (b) Profundidade: A, B, E, J, K -> K, custo 3. (c) H (custo 2): com custos iguais a largura é ótima; a profundidade não.",
+    "resolucao": "(a)\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | A | [B, C, D]\n 2 | B | [C, D, E, F]\n 3 | C | [D, E, F, G]\n 4 | D | [E, F, G, H, I]\n 5 | E | [F, G, H, I, J, K]\n 6 | F | [G, H, I, J, K]\n 7 | G | [H, I, J, K, L]\n 8 | H | objetivo retirado -> PARA\nOrdem de retirada: A, B, C, D, E, F, G, H.\nObjetivo encontrado: H; caminho A -> D -> H.\nCusto 2 (A -> D -> H).\n\n(b)\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | A | [B, C, D]\n 2 | B | [E, F, C, D]\n 3 | E | [J, K, F, C, D]\n 4 | J | [K, F, C, D]\n 5 | K | objetivo retirado -> PARA\nOrdem de retirada: A, B, E, J, K.\nObjetivo encontrado: K; caminho A -> B -> E -> K.\nCusto 3 (A -> B -> E -> K).\n\n(c) H, custo 2. A largura retira todo o nível 2 antes do nível 3, então acha o objetivo mais raso, que é o mais barato quando todas as ações custam o mesmo. A profundidade pega o primeiro objetivo do ramo mais à esquerda (K), sem garantia de otimalidade."
+  },
+  {
+    "id": "bc-10",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Na árvore abaixo, G1, G2 e G3 são objetivos; os números nas arestas são custos.\n(a) Busca em largura. Convenções: fronteira é uma FILA (FIFO); filhos inseridos da esquerda para a direita; teste de objetivo quando o nó é RETIRADO da fronteira.\n(b) Busca em profundidade. Convenções: fronteira é uma PILHA (LIFO); para examinar os filhos da esquerda para a direita, eles são empilhados da direita para a esquerda (o filho mais à esquerda fica no topo); teste de objetivo quando o nó é RETIRADO.\n(c) Busca de custo uniforme. Convenções: fronteira é uma fila de prioridade por g(n) (custo acumulado desde a raiz); teste de objetivo quando o nó é RETIRADO (não quando é gerado); em caso de empate em g, sai primeiro quem entrou na fronteira há mais tempo; filhos gerados da esquerda para a direita.\nEscreva a fronteira com o próximo nó a sair à esquerda; na UCS, anote cada nó como X(g).\nPara cada busca: ordem em que os nós saem da fronteira, objetivo encontrado e custo do caminho.",
+    "figura": "                    S\n           2/      6|       \\3\n           A        B        C\n         4/ \\1      |9       |2\n         D   E      G1*      F\n         |1  |2              |5\n        G3*  G2*             H\n(* = objetivo; números = custo da aresta)",
+    "resposta": "(a) S, A, B, C, D, E, G1 -> G1, custo 15. (b) S, A, D, G3 -> G3, custo 7. (c) S0, A2, C3, E3, F5, G2(5) -> G2, custo 5 (ótimo).",
+    "resolucao": "(a) Largura (o número entre parênteses no retirado é só o g, para calcular o custo):\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | S(0) | [A, B, C]\n 2 | A(2) | [B, C, D, E]\n 3 | B(6) | [C, D, E, G1]\n 4 | C(3) | [D, E, G1, F]\n 5 | D(6) | [E, G1, F, G3]\n 6 | E(3) | [G1, F, G3, G2]\n 7 | G1(15) | objetivo retirado -> PARA\nOrdem de retirada: S, A, B, C, D, E, G1.\nObjetivo encontrado: G1; caminho S -> B -> G1; custo 15.\n\n(b) Profundidade:\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | S(0) | [A, B, C]\n 2 | A(2) | [D, E, B, C]\n 3 | D(6) | [G3, E, B, C]\n 4 | G3(7) | objetivo retirado -> PARA\nOrdem de retirada: S, A, D, G3.\nObjetivo encontrado: G3; caminho S -> A -> D -> G3; custo 7.\n\n(c) Custo uniforme:\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | S(0) | [A(2), C(3), B(6)]\n 2 | A(2) | [C(3), E(3), B(6), D(6)]\n 3 | C(3) | [E(3), F(5), B(6), D(6)]\n 4 | E(3) | [F(5), G2(5), B(6), D(6)]\n 5 | F(5) | [G2(5), B(6), D(6), H(10)]\n 6 | G2(5) | objetivo retirado -> PARA\nOrdem de retirada: S, A, C, E, F, G2.\nObjetivo encontrado: G2; caminho S -> A -> E -> G2; custo 5.\nEmpate na it. 4: F(5) entrou antes de G2(5) -> F sai primeiro (gera H(10)); G2 sai na it. 6. Três buscas, três objetivos diferentes: a largura acha o mais raso (caro), a profundidade o do ramo esquerdo, a UCS o mais barato."
+  },
+  {
+    "id": "bc-11",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "dificil",
+    "enunciado": "Busca de custo uniforme de S; X e Y são objetivos.\nConvenções: fronteira é uma fila de prioridade por g(n) (custo acumulado desde a raiz); teste de objetivo quando o nó é RETIRADO (não quando é gerado); em caso de empate em g, sai primeiro quem entrou na fronteira há mais tempo; filhos gerados da esquerda para a direita.\nEscreva a fronteira com o próximo nó a sair à esquerda; na UCS, anote cada nó como X(g).\n(a) Preencha a tabela até a busca parar. Qual objetivo é encontrado e com que custo?\n(b) Se o enunciado trocasse a regra de desempate para 'ordem alfabética do rótulo', qual objetivo seria encontrado?",
+    "figura": "                 S\n          1/    2|     \\3\n          A      B      C\n        2/ \\3  2/ \\1    |1\n        D   Y* X*  E    Z\n        |2\n        W\n(* = objetivo; números = custo da aresta)",
+    "resposta": "(a) S0, A1, B2, C3, D3, E3, Y4 -> Y, caminho S -> A -> Y, custo 4. (b) X (custo 4, S -> B -> X).",
+    "resolucao": "(a)\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | S(0) | [A(1), B(2), C(3)]\n 2 | A(1) | [B(2), C(3), D(3), Y(4)]\n 3 | B(2) | [C(3), D(3), E(3), Y(4), X(4)]\n 4 | C(3) | [D(3), E(3), Y(4), X(4), Z(4)]\n 5 | D(3) | [E(3), Y(4), X(4), Z(4), W(5)]\n 6 | E(3) | [Y(4), X(4), Z(4), W(5)]\n 7 | Y(4) | objetivo retirado -> PARA\nOrdem de retirada: S, A, B, C, D, E, Y.\nObjetivo encontrado: Y; caminho S -> A -> Y; custo 4.\nX e Y têm o mesmo custo 4. Y entrou na fronteira na it. 2 (expansão de A) e X só na it. 3 (expansão de B): Y entrou há mais tempo e sai primeiro.\nTambém há empate triplo em g = 3 (C, D, E): ordem de entrada C (it. 1), D (it. 2), E (it. 3).\n\n(b) Com desempate alfabético:\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | S(0) | [A(1), B(2), C(3)]\n 2 | A(1) | [B(2), C(3), D(3), Y(4)]\n 3 | B(2) | [C(3), D(3), E(3), X(4), Y(4)]\n 4 | C(3) | [D(3), E(3), X(4), Y(4), Z(4)]\n 5 | D(3) | [E(3), X(4), Y(4), Z(4), W(5)]\n 6 | E(3) | [X(4), Y(4), Z(4), W(5)]\n 7 | X(4) | objetivo retirado -> PARA\nOrdem de retirada: S, A, B, C, D, E, X.\nObjetivo encontrado: X; caminho S -> B -> X; custo 4.\nO custo é o mesmo (ambos ótimos), mas o objetivo devolvido muda: por isso o enunciado sempre fixa o desempate."
+  },
+  {
+    "id": "bc-12",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Busca de custo uniforme de S; G1 e G2 são objetivos.\n(a) Simule com a convenção dos slides: Convenções: fronteira é uma fila de prioridade por g(n) (custo acumulado desde a raiz); teste de objetivo quando o nó é RETIRADO (não quando é gerado); em caso de empate em g, sai primeiro quem entrou na fronteira há mais tempo; filhos gerados da esquerda para a direita. Escreva a fronteira com o próximo nó a sair à esquerda; na UCS, anote cada nó como X(g).\n(b) Repita com a versão ERRADA, que testa o objetivo quando o nó é GERADO (inserido). Que objetivo e custo ela devolve?\n(c) Justifique em uma linha por que a UCS testa na retirada.",
+    "figura": "             S\n          1/   \\4\n          A     B\n        9/ \\2   |3\n       G1*  C   D\n            |2\n           G2*\n(* = objetivo; números = custo da aresta)",
+    "resposta": "(a) S0, A1, C3, B4, G2(5) -> G2, S -> A -> C -> G2, custo 5. (b) Para ao expandir A (gera G1): G1, custo 10. (c) Só na retirada se garante que nenhum nó da fronteira tem g menor, então o primeiro objetivo retirado é o mais barato.",
+    "resolucao": "(a)\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | S(0) | [A(1), B(4)]\n 2 | A(1) | [C(3), B(4), G1(10)]\n 3 | C(3) | [B(4), G2(5), G1(10)]\n 4 | B(4) | [G2(5), D(7), G1(10)]\n 5 | G2(5) | objetivo retirado -> PARA\nOrdem de retirada: S, A, C, B, G2.\nObjetivo encontrado: G2; caminho S -> A -> C -> G2; custo 5.\nG1(10) é gerado já na it. 2, mas fica esperando na fila; C(3), B(4) e G2(5) passam na frente.\n\n(b) Teste na geração: it. 1 retira S -> [A(1), B(4)]; it. 2 retira A e, ao gerar G1(10), para. Devolve G1 com custo 10 (errado: existe custo 5).\n\n(c) A fila sai em ordem crescente de g; quando um objetivo é retirado, todo caminho ainda na fronteira custa ≥ g dele (é o mesmo argumento do mapa de rotas do artigo: G10 espera e o caminho de custo 7 chega antes)."
+  },
+  {
+    "id": "bc-13",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Busca em profundidade iterativa (com pilha) a partir de A; J e L são objetivos.\nConvenções: fronteira é uma PILHA (LIFO); para examinar os filhos da esquerda para a direita, eles são empilhados da direita para a esquerda (o filho mais à esquerda fica no topo); teste de objetivo quando o nó é RETIRADO.\nEscreva a fronteira com o próximo nó a sair à esquerda; na UCS, anote cada nó como X(g). (topo da pilha à esquerda)\n(a) Mostre a pilha após cada expansão, a ordem de retirada e o objetivo encontrado.\n(b) Qual objetivo a busca em largura (fila, teste na retirada) encontraria, e após quantas retiradas?",
+    "figura": "                A\n          /     |      \\\n         B      C       D\n        / \\   / | \\      \\\n       E   F G  H  I      J*\n           |    |\n           K    L*\n(* = objetivo)",
+    "resposta": "(a) A, B, E, F, K, C, G, H, L -> L (3 ações: A -> C -> H -> L). (b) Largura: J, na 10ª retirada (A, B, C, D, E, F, G, H, I, J), 2 ações.",
+    "resolucao": "(a) Ao expandir C, empilha I, H, G (G fica no topo).\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | A | [B, C, D]\n 2 | B | [E, F, C, D]\n 3 | E | [F, C, D]\n 4 | F | [K, C, D]\n 5 | K | [C, D]\n 6 | C | [G, H, I, D]\n 7 | G | [H, I, D]\n 8 | H | [L, I, D]\n 9 | L | objetivo retirado -> PARA\nOrdem de retirada: A, B, E, F, K, C, G, H, L.\nObjetivo encontrado: L; caminho A -> C -> H -> L.\nA DFS esgota o ramo B inteiro (E, F, K) antes de ir para C; D nem chega a ser retirado.\n\n(b)\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | A | [B, C, D]\n 2 | B | [C, D, E, F]\n 3 | C | [D, E, F, G, H, I]\n 4 | D | [E, F, G, H, I, J]\n 5 | E | [F, G, H, I, J]\n 6 | F | [G, H, I, J, K]\n 7 | G | [H, I, J, K]\n 8 | H | [I, J, K, L]\n 9 | I | [J, K, L]\n10 | J | objetivo retirado -> PARA\nOrdem de retirada: A, B, C, D, E, F, G, H, I, J.\nObjetivo encontrado: J; caminho A -> D -> J.\nJ está no nível 2 e L no nível 3: a largura acha o mais raso; a profundidade acha L porque C está à esquerda de D."
+  },
+  {
+    "id": "bc-14",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "dificil",
+    "enunciado": "Árvore com custos; G1, G2 e G3 são objetivos.\n(a) Busca em largura (Convenções: fronteira é uma FILA (FIFO); filhos inseridos da esquerda para a direita; teste de objetivo quando o nó é RETIRADO da fronteira.)\n(b) Busca em profundidade (Convenções: fronteira é uma PILHA (LIFO); para examinar os filhos da esquerda para a direita, eles são empilhados da direita para a esquerda (o filho mais à esquerda fica no topo); teste de objetivo quando o nó é RETIRADO.)\n(c) Busca de custo uniforme (Convenções: fronteira é uma fila de prioridade por g(n) (custo acumulado desde a raiz); teste de objetivo quando o nó é RETIRADO (não quando é gerado); em caso de empate em g, sai primeiro quem entrou na fronteira há mais tempo; filhos gerados da esquerda para a direita.)\nEscreva a fronteira com o próximo nó a sair à esquerda; na UCS, anote cada nó como X(g).\nPara cada uma: ordem de retirada, objetivo encontrado, custo, e número de nós EXPANDIDOS (retirados e não objetivo).\n(d) Qual busca devolve a solução ótima?",
+    "figura": "                S\n        10/    1|     \\3\n         A      B      E\n         |1     |1     |3\n        G1*     C      G3*\n                |1\n                D\n                |1\n               G2*\n(* = objetivo; números = custo da aresta)",
+    "resposta": "(a) S, A, B, E, G1 -> G1, custo 11, 4 expandidos. (b) S, A, G1 -> G1, custo 11, 2 expandidos. (c) S0, B1, C2, E3, D3, G2(4) -> G2, custo 4, 5 expandidos. (d) A UCS (custo 4).",
+    "resolucao": "(a)\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | S(0) | [A, B, E]\n 2 | A(10) | [B, E, G1]\n 3 | B(1) | [E, G1, C]\n 4 | E(3) | [G1, C, G3]\n 5 | G1(11) | objetivo retirado -> PARA\nOrdem de retirada: S, A, B, E, G1.\nObjetivo encontrado: G1; caminho S -> A -> G1; custo 11.\nExpandidos: S, A, B, E (4).\n\n(b)\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | S(0) | [A, B, E]\n 2 | A(10) | [G1, B, E]\n 3 | G1(11) | objetivo retirado -> PARA\nOrdem de retirada: S, A, G1.\nObjetivo encontrado: G1; caminho S -> A -> G1; custo 11.\nExpandidos: S, A (2).\n\n(c)\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | S(0) | [B(1), E(3), A(10)]\n 2 | B(1) | [C(2), E(3), A(10)]\n 3 | C(2) | [E(3), D(3), A(10)]\n 4 | E(3) | [D(3), G3(6), A(10)]\n 5 | D(3) | [G2(4), G3(6), A(10)]\n 6 | G2(4) | objetivo retirado -> PARA\nOrdem de retirada: S, B, C, E, D, G2.\nObjetivo encontrado: G2; caminho S -> B -> C -> D -> G2; custo 4.\nExpandidos: S, B, C, E, D (5). Empate na it. 3: E(3) entrou na it. 1 e D(3) na it. 3 -> E sai antes.\n\n(d) A UCS: G2 custa 4 contra 11 de G1 e 6 de G3. A largura e a profundidade acham G1 (2 ações, mas a aresta S-A custa 10): 'menos ações' não é 'mais barato'. A UCS expande mais nós aqui, mas é a única com garantia de otimalidade para custos diferentes."
+  },
+  {
+    "id": "bc-15",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Mesma árvore da questão de H e K, agora tratada como árvore com custos: TODAS as arestas custam 1. Objetivos: H e K.\nSimule a busca de custo uniforme. Convenções: fronteira é uma fila de prioridade por g(n) (custo acumulado desde a raiz); teste de objetivo quando o nó é RETIRADO (não quando é gerado); em caso de empate em g, sai primeiro quem entrou na fronteira há mais tempo; filhos gerados da esquerda para a direita.\nEscreva a fronteira com o próximo nó a sair à esquerda; na UCS, anote cada nó como X(g).\n(a) Tabela e ordem de retirada. (b) Compare com a ordem da busca em largura. O que você conclui?",
+    "figura": "            A\n         /  |  \\\n        B   C   D\n       / \\  |  / \\\n      E   F G H*  I\n     / \\    |\n    J   K*  L\n(* = objetivo)\n(todas as arestas custam 1)",
+    "resposta": "(a) A0, B1, C1, D1, E2, F2, G2, H2 -> H, custo 2. (b) Mesma ordem da largura (A, B, C, D, E, F, G, H): com custos iguais a UCS expande na ordem da largura.",
+    "resolucao": "(a)\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | A(0) | [B(1), C(1), D(1)]\n 2 | B(1) | [C(1), D(1), E(2), F(2)]\n 3 | C(1) | [D(1), E(2), F(2), G(2)]\n 4 | D(1) | [E(2), F(2), G(2), H(2), I(2)]\n 5 | E(2) | [F(2), G(2), H(2), I(2), J(3), K(3)]\n 6 | F(2) | [G(2), H(2), I(2), J(3), K(3)]\n 7 | G(2) | [H(2), I(2), J(3), K(3), L(3)]\n 8 | H(2) | objetivo retirado -> PARA\nOrdem de retirada: A, B, C, D, E, F, G, H.\nObjetivo encontrado: H; caminho A -> D -> H; custo 2.\n(b) Largura: A, B, C, D, E, F, G, H. Idêntica. Com custo 1 por ação, g = profundidade, e o desempate 'quem entrou antes' reproduz a fila FIFO. Os slides: 'com custos iguais, expande os nós na mesma ordem da busca em largura'."
+  },
+  {
+    "id": "bc-16",
+    "tema": "Busca cega",
+    "tipo": "aberta",
+    "dificuldade": "dificil",
+    "enunciado": "Mesma árvore (objetivo ÚNICO: K; ignore H como objetivo). Profundidade limitada e aprofundamento iterativo.\nConvenções: pilha, filhos da esquerda para a direita (empilhados da direita para a esquerda), teste de objetivo na retirada; nós de profundidade l são terminais (são testados mas não expandidos). A raiz tem profundidade 0.\n(a) Profundidade limitada com l = 2: ordem de retirada e resultado.\n(b) Aprofundamento iterativo (l = 0, 1, 2, 3, ...): ordem de retirada em cada iteração e total de nós visitados até achar K.",
+    "figura": "            A\n         /  |  \\\n        B   C   D\n       / \\  |  / \\\n      E   F G H*  I\n     / \\    |\n    J   K*  L\n(* = objetivo)",
+    "resposta": "(a) A, B, E, F, C, G, D, H, I -> falha (K está na profundidade 3 > l). (b) l=0: A; l=1: A, B, C, D; l=2: A, B, E, F, C, G, D, H, I; l=3: A, B, E, J, K -> acha K. Total 1 + 4 + 9 + 5 = 19.",
+    "resolucao": "(a) l = 2: E, F, G, H, I estão na profundidade 2 e não são expandidos.\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | A | [B, C, D]\n 2 | B | [E, F, C, D]\n 3 | E | [F, C, D]\n 4 | F | [C, D]\n 5 | C | [G, D]\n 6 | G | [D]\n 7 | D | [H, I]\n 8 | H | [I]\n 9 | I | []\nOrdem de retirada: A, B, E, F, C, G, D, H, I.\nFronteira vazia: percorreu a árvore toda (nenhum objetivo).\nFalha mesmo existindo solução: l = 2 < d = 3.\n\n(b)\nl = 0: A (1 nó).\nl = 1: A, B, C, D (4 nós).\nl = 2: A, B, E, F, C, G, D, H, I (9 nós).\nl = 3:\nit | retirado | fronteira após expansão (próximo a sair à esquerda)\n 1 | A | [B, C, D]\n 2 | B | [E, F, C, D]\n 3 | E | [J, K, F, C, D]\n 4 | J | [K, F, C, D]\n 5 | K | objetivo retirado -> PARA\nOrdem de retirada: A, B, E, J, K.\nObjetivo encontrado: K; caminho A -> B -> E -> K.\nTotal: 1 + 4 + 9 + 5 = 19 nós visitados. A iterativa revisita os níveis rasos, mas só guarda o caminho atual."
+  }
+]

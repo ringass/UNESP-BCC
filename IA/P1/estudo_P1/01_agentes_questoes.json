@@ -1,0 +1,206 @@
+[
+  {
+    "id": "ag-01",
+    "tema": "Agentes inteligentes",
+    "tipo": "multipla",
+    "dificuldade": "facil",
+    "enunciado": "Um robô de entregas olha o cruzamento com a câmera, não vê ninguém e atravessa. Uma maca sai de uma porta lateral, fora do campo de visão, e há colisão. Sobre a decisão do robô:",
+    "opcoes": [
+      "Foi irracional, pois a medida de desempenho penaliza colisões e houve colisão.",
+      "Foi racional, pois maximizou o desempenho esperado com as percepções disponíveis; o agente não é onisciente.",
+      "Seria racional mesmo que atravessasse sem olhar, desde que não houvesse colisão.",
+      "Foi irracional, pois um agente racional nunca sofre colisões."
+    ],
+    "correta": 1,
+    "resposta": "Foi racional, pois maximizou o desempenho esperado com as percepções disponíveis; o agente não é onisciente.",
+    "resolucao": "Racionalidade maximiza o desempenho ESPERADO dado o que o agente percebe e sabe; onisciência maximizaria o real e é impossível.\n(A) e (D) cobram resultado real = exigir onisciência.\n(C) acertar por sorte não torna racional: olhar antes é coleta barata de informação, que faz parte da racionalidade."
+  },
+  {
+    "id": "ag-02",
+    "tema": "Agentes inteligentes",
+    "tipo": "multipla",
+    "dificuldade": "facil",
+    "enunciado": "Um irrigador liga a bomba quando a umidade lida agora é menor que 30% e desliga quando é maior que 60%. Não guarda histórico nem faz previsões. Que tipo de agente é?",
+    "opcoes": [
+      "Reativo simples",
+      "Reativo baseado em modelo",
+      "Baseado em objetivos",
+      "Baseado em utilidade"
+    ],
+    "correta": 0,
+    "resposta": "Reativo simples",
+    "resolucao": "Decide só pela percepção atual, com regras condição-ação fixas (como o termostato do artigo). Não tem estado interno, não projeta o futuro e não calcula utilidade. Ser numérica a percepção não cria função utilidade."
+  },
+  {
+    "id": "ag-03",
+    "tema": "Agentes inteligentes",
+    "tipo": "multipla",
+    "dificuldade": "media",
+    "enunciado": "Convenção da aula: como se classifica o jogo de damas (tabuleiro visível, sem dados) quanto ao determinismo e ao número de agentes?",
+    "opcoes": [
+      "Não determinístico, agente único",
+      "Estratégico, multiagente competitivo",
+      "Determinístico, agente único",
+      "Estratégico, multiagente cooperativo"
+    ],
+    "correta": 1,
+    "resposta": "Estratégico, multiagente competitivo",
+    "resolucao": "Dado o tabuleiro e a jogada, o próximo tabuleiro é único; a única incerteza é a escolha do adversário: estratégico. O adversário é outro agente com objetivo oposto: multiagente competitivo. Não determinístico seria um jogo com dados (gamão)."
+  },
+  {
+    "id": "ag-04",
+    "tema": "Agentes inteligentes",
+    "tipo": "multipla",
+    "dificuldade": "media",
+    "enunciado": "Uma esteira traz peças que um agente classifica como 'boa' ou 'defeituosa', uma por vez, e a esteira não espera o agente. Quanto a episódico/sequencial e estático/dinâmico:",
+    "opcoes": [
+      "Sequencial e estática",
+      "Episódica e estática",
+      "Episódica e dinâmica",
+      "Sequencial e dinâmica"
+    ],
+    "correta": 2,
+    "resposta": "Episódica e dinâmica",
+    "resolucao": "Avaliar uma peça não afeta a próxima: episódico. A esteira continua andando enquanto o agente pensa: dinâmico. Episódico e estático são perguntas diferentes."
+  },
+  {
+    "id": "ag-05",
+    "tema": "Agentes inteligentes",
+    "tipo": "multipla",
+    "dificuldade": "media",
+    "enunciado": "No agente com aprendizagem, qual componente avalia o desempenho em relação a um padrão fixo e envia realimentação ao elemento de aprendizado?",
+    "opcoes": [
+      "Elemento de desempenho",
+      "Gerador de problemas",
+      "Crítico",
+      "Função utilidade"
+    ],
+    "correta": 2,
+    "resposta": "Crítico",
+    "resolucao": "O crítico compara o que aconteceu com o padrão de desempenho. O gerador de problemas sugere experiências novas; o elemento de desempenho seleciona as ações externas; o elemento de aprendizado faz as melhorias. Função utilidade não é componente do agente com aprendizagem."
+  },
+  {
+    "id": "ag-06",
+    "tema": "Agentes inteligentes",
+    "tipo": "multipla",
+    "dificuldade": "dificil",
+    "enunciado": "Qual afirmação é VERDADEIRA?",
+    "opcoes": [
+      "Todo agente tem função utilidade, mas só alguns têm medida de desempenho.",
+      "A medida de desempenho avalia o esforço do agente, não o estado do ambiente.",
+      "Um agente reativo simples pode ser dotado de aprendizagem; aprendizagem é outra dimensão, não um quinto degrau.",
+      "Um agente baseado em utilidade nunca precisa de modelo do mundo."
+    ],
+    "correta": 2,
+    "resposta": "Um agente reativo simples pode ser dotado de aprendizagem; aprendizagem é outra dimensão, não um quinto degrau.",
+    "resolucao": "(A) é o inverso: todo agente tem medida de desempenho (PEAS); só o baseado em utilidade tem função utilidade.\n(B) a medida avalia estados do ambiente.\n(D) os tipos são cumulativos: utilidade contém o modelo.\n(C) correta: os 4 tipos diferem em como decidem; aprendizagem diz se melhora com a experiência."
+  },
+  {
+    "id": "ag-07",
+    "tema": "Agentes inteligentes",
+    "tipo": "multipla",
+    "dificuldade": "media",
+    "enunciado": "Um GPS precisa escolher entre duas rotas que chegam ao destino, equilibrando tempo, pedágio e chance de congestionamento. Qual o tipo mínimo de agente?",
+    "opcoes": [
+      "Reativo simples",
+      "Reativo baseado em modelo",
+      "Baseado em objetivos",
+      "Baseado em utilidade"
+    ],
+    "correta": 3,
+    "resposta": "Baseado em utilidade",
+    "resolucao": "As duas rotas atingem o objetivo (binário, não distingue). É preciso um número que equilibre critérios conflitantes e pondere probabilidades: função utilidade."
+  },
+  {
+    "id": "ag-08",
+    "tema": "Agentes inteligentes",
+    "tipo": "aberta",
+    "dificuldade": "facil",
+    "enunciado": "Escreva o PEAS de um robô aspirador de pó residencial (4 itens, pelo menos 3 elementos em cada). Use critérios verificáveis na medida de desempenho.",
+    "resposta": "P: quadrados limpos ao final, consumo de bateria, colisões, tempo. E: cômodos, piso, móveis, sujeira, pessoas e animais. A: motores das rodas, aspirador, escovas, alto-falante. S: sensor de sujeira, sensores de choque/distância, câmera, sensor de bateria.",
+    "resolucao": "P: nº de quadrados/área limpa ao final de cada passo; consumo de bateria; nº de colisões; tempo total.\nE: cômodos, piso, móveis, tapetes, sujeira, pessoas, animais, base de recarga.\nA: motores das rodas (andar, virar, parar), sucção/aspiração, escovas, alto-falante.\nS: sensor de sujeira, sensores de choque e de distância, câmera, odômetro, sensor de bateria.\nChecagens: P verificável (não 'limpar bem'); sensores entram, atuadores saem; pessoas e animais no E; nada de 'usa mapa' (isso é tipo de agente)."
+  },
+  {
+    "id": "ag-09",
+    "tema": "Agentes inteligentes",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Um aplicativo de GPS de navegação para motoristas.\n(a) Escreva o PEAS.\n(b) Classifique o ambiente (6 propriedades) com justificativa de uma linha cada.",
+    "resposta": "PEAS: P tempo de viagem, distância/pedágio, segurança, precisão do trajeto; E: ruas, trânsito, outros motoristas, sinal de satélite; A: tela, voz, recálculo de rota; S: GPS, acelerômetro, dados de trânsito, entrada do destino. Ambiente: parcialmente observável, não determinístico, sequencial, dinâmico, contínuo, multiagente.",
+    "resolucao": "(a) P: menor tempo/distância, custo de pedágio, rota segura, trajeto correto.\nE: ruas, rodovias, trânsito, outros motoristas, sinal de satélite, motorista.\nA: tela (setas), voz, recálculo da rota, alertas.\nS: receptor GPS, acelerômetro, dados de trânsito recebidos, destino digitado.\n(b)\n- Observável: parcialmente (não vê acidentes e filas adiante nem a intenção do motorista).\n- Determinístico: não determinístico (a mesma rota leva tempos diferentes por trânsito e imprevistos).\n- Episódico: sequencial (a rota escolhida agora condiciona as próximas decisões).\n- Estático: dinâmico (o trânsito muda enquanto o app calcula).\n- Discreto: contínuo (posição, velocidade e tempo variam continuamente); aceita-se discreto se justificar mapa em nós/arestas.\n- Agentes: multiagente (outros motoristas e outros apps; em geral cooperativo/competitivo misto)."
+  },
+  {
+    "id": "ag-10",
+    "tema": "Agentes inteligentes",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Mundo do aspirador (dois quadrados, A e B). O robô começa em A e os dois quadrados estão SUJOS. Ações: Direita, Esquerda, Aspirar, NoOp. O agente é REATIVO SIMPLES com as regras: se sujo, Aspirar; senão, se em A, Direita; se em B, Esquerda. Medida M1: +1 por quadrado limpo contado AO FINAL de cada passo (depois da ação). M2 = M1 menos 1 ponto por movimento (Direita/Esquerda).\n(a) Preencha a tabela de 6 passos.\n(b) Calcule M1 e M2.",
+    "figura": "t | Percepção | Ação | Limpos ao final\n1 |           |      |\n2 |           |      |\n3 |           |      |\n4 |           |      |\n5 |           |      |\n6 |           |      |",
+    "resposta": "(a) Ações: Aspirar, Direita, Aspirar, Esquerda, Direita, Esquerda; limpos ao final: 1,1,2,2,2,2. (b) M1 = 10; movimentos = 4; M2 = 6.",
+    "resolucao": "t | Percepção | Ação | Limpos ao final\n1 | [A,Sujo] | Aspirar | 1\n2 | [A,Limpo] | Direita | 1 (B ainda sujo)\n3 | [B,Sujo] | Aspirar | 2\n4 | [B,Limpo] | Esquerda | 2\n5 | [A,Limpo] | Direita | 2\n6 | [B,Limpo] | Esquerda | 2\nM1 = 1+1+2+2+2+2 = 10.\nMovimentos nos passos 2, 4, 5 e 6 = 4.\nM2 = 10 - 4 = 6."
+  },
+  {
+    "id": "ag-11",
+    "tema": "Agentes inteligentes",
+    "tipo": "aberta",
+    "dificuldade": "dificil",
+    "enunciado": "Mundo do aspirador (A e B). O robô começa em B; A está SUJO e B está LIMPO. Medida: +1 por quadrado limpo ao final de cada passo (depois da ação), menos 1 por movimento. Simule 5 passos para dois agentes:\n- Reativo simples: se sujo, Aspirar; senão, se em A, Direita; se em B, Esquerda.\n- Com memória (baseado em modelo): igual, mas, quando sabe que os dois quadrados estão limpos, faz NoOp.\n(a) Preencha as ações e a contagem de limpos de cada um.\n(b) Calcule a medida final de cada agente.\n(c) Qual é mais racional sob essa medida e por quê?",
+    "resposta": "Reativo: Esquerda, Aspirar, Direita, Esquerda, Direita; limpos 1,2,2,2,2 = 9; movimentos 4; medida 5. Com memória: Esquerda, Aspirar, NoOp, NoOp, NoOp; limpos 1,2,2,2,2 = 9; movimentos 1; medida 8. O com memória é mais racional (mesmo limpo, menos energia).",
+    "resolucao": "Reativo: t1 [B,Limpo] Esquerda (robô vai a A; só B limpo = 1). t2 [A,Sujo] Aspirar (2). t3 [A,Limpo] Direita (2). t4 [B,Limpo] Esquerda (2). t5 [A,Limpo] Direita (2).\nSoma = 1+2+2+2+2 = 9; movimentos = t1,t3,t4,t5 = 4; medida = 9 - 4 = 5.\nCom memória: t1 Esquerda (1). t2 Aspirar (2). A partir de t3 sabe que os dois estão limpos: NoOp (2,2,2). Soma = 9; movimentos = 1; medida = 9 - 1 = 8.\n(c) O com memória, pois os dois mantêm tudo limpo, mas o vaivém do reativo gasta movimentos penalizados. Sem a penalidade os dois empatam: a racionalidade depende da medida de desempenho."
+  },
+  {
+    "id": "ag-12",
+    "tema": "Agentes inteligentes",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "No mundo do aspirador há 2 locais x 2 estados = 4 percepções possíveis. Uma tabela que lista uma ação para cada sequência de percepções de comprimento 1 até T tem 4^1 + 4^2 + ... + 4^T linhas.\n(a) Calcule o número de linhas para T = 4 e T = 5.\n(b) Por que a tabela não serve como programa do agente?",
+    "resposta": "(a) T=4: 340 linhas; T=5: 1.364 linhas. (b) Cresce exponencialmente (T=10 já passa de 1 milhão); a IA busca programas pequenos, não tabelas gigantes.",
+    "resolucao": "(a) T=4: 4+16+64+256 = 340. T=5: 340 + 1024 = 1.364.\n(b) A tabela é boa para descrever a função do agente, mas é péssima como programa: o número de linhas explode (T=10: 1.398.100) e, para percepções como imagens, é praticamente infinita. O objetivo da IA é um programa pequeno que produza comportamento racional."
+  },
+  {
+    "id": "ag-13",
+    "tema": "Agentes inteligentes",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Um robô precisa subir ao 3º andar. Rota X: leva 10 min com probabilidade 0,8 e 20 min com probabilidade 0,2. Rota Y: leva sempre 13 min.\n(a) Entrega de rotina: U(t) = -t. Calcule a utilidade esperada de cada rota e escolha.\n(b) Medicamento urgente: U = 1 se t <= 15, e 0 caso contrário. Calcule e escolha.\n(c) Por que um agente baseado em objetivos não decide essa escolha?",
+    "resposta": "(a) X = -12, Y = -13: escolhe X. (b) X = 0,8, Y = 1,0: escolhe Y. (c) Para o objetivo as duas rotas são igualmente boas (binário); só a utilidade as distingue.",
+    "resolucao": "(a) X: 0,8(-10) + 0,2(-20) = -8 - 4 = -12. Y: 1,0(-13) = -13. -12 > -13: X.\n(b) X: 0,8(1) + 0,2(0) = 0,8 (só 10 min cumpre o prazo). Y: 1,0(1) = 1,0 (13 <= 15). Y vence.\n(c) Ambas atingem 'chegar ao 3º andar': o objetivo é binário. A utilidade pondera probabilidade pela importância e dá o desempate; mesmas rotas, decisões opostas conforme a urgência."
+  },
+  {
+    "id": "ag-14",
+    "tema": "Agentes inteligentes",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Identifique o tipo MÍNIMO de agente em cada caso e justifique em uma linha:\n(a) Um sensor de porta automática abre se detecta alguém na frente e fecha caso contrário.\n(b) Um aspirador sem sensor de posição que guarda onde está e o que já limpou, atualizando isso a cada ação.\n(c) Um robô de armazém que planeja a sequência de movimentos para levar uma caixa até a prateleira 7.\n(d) Um assistente que escolhe entre vários voos ponderando preço, duração e risco de atraso.\n(e) Um sistema que testa de vez em quando uma rota nova só para descobrir se é melhor.",
+    "resposta": "(a) reativo simples; (b) reativo baseado em modelo; (c) baseado em objetivos; (d) baseado em utilidade; (e) agente com aprendizagem (gerador de problemas).",
+    "resolucao": "(a) Só percepção atual + regra condição-ação.\n(b) Estado interno atualizado por histórico e efeito das ações, para o que não se vê.\n(c) Projeta o futuro (busca/planejamento) para atingir uma situação desejada.\n(d) Critérios conflitantes e incerteza: precisa de função utilidade.\n(e) Quem sugere experiências novas e informativas é o gerador de problemas do agente com aprendizagem."
+  },
+  {
+    "id": "ag-15",
+    "tema": "Agentes inteligentes",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Preencha a tabela classificando cada ambiente (convenção da aula: completamente/parcialmente observável; determinístico/estratégico/não determinístico; episódico/sequencial; estático/dinâmico; discreto/contínuo; agente único/multiagente). Dê uma justificativa de uma linha para a escolha mais duvidosa de cada linha.",
+    "figura": "Ambiente        | Obs. | Det. | Epis. | Est. | Disc. | Agentes\nSudoku          |      |      |       |      |       |\nDamas           |      |      |       |      |       |\nTáxi autônomo   |      |      |       |      |       |",
+    "resposta": "Sudoku: compl., det., seq., estático, discreto, único. Damas: compl., estratégico, seq., estático, discreto, multi (competitivo). Táxi autônomo: parcial, não det., seq., dinâmico, contínuo, multi.",
+    "resolucao": "Sudoku: tabuleiro inteiro visível (compl.); preencher uma célula decide o resultado seguinte (det.); cada número restringe os próximos (sequencial); o jogo espera (estático); finito (discreto); só você (único).\nDamas: tudo visível; única incerteza é o adversário (estratégico); lance afeta o futuro (seq.); estático (sem relógio); finito; multiagente competitivo.\nTáxi: sensores não veem tudo (parcial); imprevistos (não det.); rota afeta o futuro (seq.); trânsito não espera (dinâmico); posição/velocidade contínuas; multiagente (coopera para não colidir, compete por vaga)."
+  },
+  {
+    "id": "ag-16",
+    "tema": "Agentes inteligentes",
+    "tipo": "aberta",
+    "dificuldade": "media",
+    "enunciado": "Responda em uma ou duas frases:\n(a) Qual a diferença entre função do agente e programa do agente?\n(b) Por que racionalidade não é onisciência?\n(c) O que torna um sistema autônomo?",
+    "resposta": "(a) Função: abstrata, sequência de percepções -> ação; programa: implementação concreta. (b) Racional maximiza o desempenho esperado; onisciente maximizaria o real, o que é impossível. (c) Comportamento determinado pela própria experiência, não só pelo conhecimento embutido.",
+    "resolucao": "(a) A função é a descrição matemática do comportamento (f : P* -> A); o programa é a implementação rodando numa arquitetura (agente = arquitetura + programa).\n(b) Um agente racional escolhe com base no que percebe e sabe; resultado ruim por algo imprevisível não o torna irracional.\n(c) Autonomia = comportamento determinado pela experiência; raramente se exige autonomia completa desde o início."
+  },
+  {
+    "id": "ag-17",
+    "tema": "Agentes inteligentes",
+    "tipo": "aberta",
+    "dificuldade": "dificil",
+    "enunciado": "Um robô de entregas começa a registrar que o corredor da UTI lota às 7h e passa a evitá-lo nesse horário. Às vezes, numa entrega de rotina, ele testa um corredor novo que nunca usou. Associe cada papel ao componente de um agente com aprendizagem: (i) registra 'hoje o corredor custou 9 min a mais' comparando com a meta; (ii) ajusta a probabilidade de lotação às 7h; (iii) escolhe a rota/elevador; (iv) sugere testar o corredor novo.",
+    "resposta": "(i) crítico; (ii) elemento de aprendizado; (iii) elemento de desempenho; (iv) gerador de problemas.",
+    "resolucao": "(i) Crítico: compara o desempenho real com o padrão fixo.\n(ii) Elemento de aprendizado: faz o aperfeiçoamento no elemento de desempenho.\n(iii) Elemento de desempenho: seleciona as ações externas (aqui, um agente de utilidade).\n(iv) Gerador de problemas: propõe ação exploratória, mesmo que pareça pior a curto prazo."
+  }
+]
